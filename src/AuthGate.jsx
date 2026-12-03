@@ -4,10 +4,18 @@ import {clearSession} from './session.js';
 import App from './App.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 
+// Token-ul din linkul de resetare a parolei (#reset-password?token=...).
+function resetTokenFromHash() {
+  const match = window.location.hash.match(/^#reset-password\?token=(\w+)/);
+  return match ? match[1] : null;
+}
+
 // Arată pagina de Login până când utilizatorul se autentifică,
-// apoi aplicația propriu-zisă.
+// apoi aplicația propriu-zisă. Linkul de resetare a parolei deschide
+// mereu pagina de Login, chiar dacă cineva e deja logat în browser.
 export default function AuthGate() {
   const [user, setUser] = useState(getCurrentUser);
+  const [resetToken, setResetToken] = useState(resetTokenFromHash);
   const loggedIn = Boolean(user);
 
   // KAN-20: recitim contul de la backend, ca rolul (și deci meniul
@@ -53,9 +61,30 @@ export default function AuthGate() {
     return () => window.removeEventListener('storage', onStorage);
   }, []);
 
-  return user ? (
-    <App key={user.id || user.email} user={user} onRoleDenied={refresh} />
-  ) : (
-    <LoginPage onLogin={setUser} />
-  );
+  // Linkul de resetare poate fi deschis și în tab-ul în care rulează deja
+  // aplicația (se schimbă doar #...), fără reîncărcarea paginii.
+  useEffect(() => {
+    const onHash = () => {
+      const token = resetTokenFromHash();
+      if (token) setResetToken(token);
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  function finishReset() {
+    window.history.replaceState(null, '', window.location.pathname);
+    setResetToken(null);
+  }
+
+  if (resetToken || !user) {
+    return (
+      <LoginPage
+        onLogin={setUser}
+        resetToken={resetToken}
+        onResetDone={finishReset}
+      />
+    );
+  }
+  return <App key={user.id || user.email} user={user} onRoleDenied={refresh} />;
 }

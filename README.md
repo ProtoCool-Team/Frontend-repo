@@ -29,22 +29,22 @@ Implementează ecranul **Catalog** din prototipul Figma, pagina
 Adresa API-ului: `http://localhost:8000/api/v1` (`VITE_API_URL`). Backend-ul
 permite CORS pentru http://localhost:5173.
 
-| Metodă | Adresă                              | Răspuns                                       |
-| ------ | ----------------------------------- | --------------------------------------------- |
-| GET    | /api/v1/resources                   | listă de resurse, cu locația fiecăreia        |
-| POST   | /api/v1/resources                   | resursa creată (201)                          |
-| PUT    | /api/v1/resources/{id}              | resursa actualizată                           |
-| DELETE | /api/v1/resources/{id}              | 204; 409 dacă are rezervări                   |
-| GET    | /api/v1/locations                   | locațiile, pentru lista „Locație”             |
-| GET    | /api/v1/me/reservations             | rezervările mele                              |
-| PATCH  | /api/v1/me/reservations/{id}/cancel | anulează rezervarea; 409 dacă nu se mai poate |
-| POST   | /api/v1/auth/login                  | `{token, user}` (KAN-19)                      |
-| POST   | /api/v1/auth/register               | cont nou + `{token, user}` (KAN-28)           |
-| GET    | /api/v1/auth/me                     | contul logat, cu rolul actual (KAN-20)        |
-| GET    | /api/v1/users                       | utilizatorii, pentru Administrare (KAN-20)    |
-| PATCH  | /api/v1/users/{id}/role             | schimbă rolul unui utilizator (KAN-20)        |
-| GET/POST | /api/v1/resources/{id}/unavailability | perioadele de indisponibilitate (KAN-8) |
-| DELETE | /api/v1/resources/{id}/unavailability/{periodId} | încheie / anulează o perioadă (KAN-8) |
+| Metodă   | Adresă                                           | Răspuns                                       |
+| -------- | ------------------------------------------------ | --------------------------------------------- |
+| GET      | /api/v1/resources                                | listă de resurse, cu locația fiecăreia        |
+| POST     | /api/v1/resources                                | resursa creată (201)                          |
+| PUT      | /api/v1/resources/{id}                           | resursa actualizată                           |
+| DELETE   | /api/v1/resources/{id}                           | 204; 409 dacă are rezervări                   |
+| GET      | /api/v1/locations                                | locațiile, pentru lista „Locație”             |
+| GET      | /api/v1/me/reservations                          | rezervările mele                              |
+| PATCH    | /api/v1/me/reservations/{id}/cancel              | anulează rezervarea; 409 dacă nu se mai poate |
+| POST     | /api/v1/auth/login                               | `{token, user}` (KAN-19)                      |
+| POST     | /api/v1/auth/register                            | cont nou + `{token, user}` (KAN-28)           |
+| GET      | /api/v1/auth/me                                  | contul logat, cu rolul actual (KAN-20)        |
+| GET      | /api/v1/users                                    | utilizatorii, pentru Administrare (KAN-20)    |
+| PATCH    | /api/v1/users/{id}/role                          | schimbă rolul unui utilizator (KAN-20)        |
+| GET/POST | /api/v1/resources/{id}/unavailability            | perioadele de indisponibilitate (KAN-8)       |
+| DELETE   | /api/v1/resources/{id}/unavailability/{periodId} | încheie / anulează o perioadă (KAN-8)         |
 
 ## Login și Creează cont (KAN-28)
 
@@ -54,7 +54,16 @@ permite CORS pentru http://localhost:5173.
 - „Creează cont” face un cont nou de cercetător și te loghează direct.
 - Dacă sesiunea expiră (401), aplicația te întoarce la pagina de Login.
 - Cu `VITE_USE_MOCK=true`, login-ul rămâne simulat (orice email și parolă).
-- Butoanele „SSO” și „Ai uitat parola?” arată încă „în curând”.
+- Butonul „SSO” arată încă „în curând”.
+
+## Ai uitat parola?
+
+- „Ai uitat parola?” (pe pagina de Login) cere backend-ului să trimită pe
+  email un link (`POST /auth/forgot-password`).
+- Linkul deschide `#reset-password?token=...`, unde utilizatorul alege
+  parola nouă (`POST /auth/reset-password`), apoi se autentifică.
+- Local, fără server de email, linkul apare în terminalul backend-ului.
+- Cu `VITE_USE_MOCK=true`, răspunsurile sunt simulate.
 
 ## Roluri (KAN-20)
 
