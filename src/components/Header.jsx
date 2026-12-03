@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {ROLE_LABELS, isAdmin, logout} from '../auth.js';
 import {Icon} from './Icons.jsx';
+import NotificationBell from './NotificationBell.jsx';
 
 const NAV = [
   ['catalog', 'Catalog'],
@@ -67,9 +68,7 @@ export default function Header({page, user, onNavigate, search, onSearch}) {
               }}
             />
           </label>
-          <button className="icon-btn" aria-label="Notificări">
-            <Icon name="bell" size={17} />
-          </button>
+          <NotificationBell />
           <div className="account" ref={menuRef}>
             <button
               className="avatar"
