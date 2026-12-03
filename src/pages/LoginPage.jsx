@@ -1,8 +1,10 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {Icon} from '../components/Icons.jsx';
 import LoginAvailability from '../components/LoginAvailability.jsx';
+import ForgotPasswordForm from '../components/ForgotPasswordForm.jsx';
 import LoginForm from '../components/LoginForm.jsx';
 import RegisterForm from '../components/RegisterForm.jsx';
+import ResetPasswordForm from '../components/ResetPasswordForm.jsx';
 import '../login.css';
 import '../register.css';
 
@@ -19,9 +21,22 @@ const STATS = [
 ];
 
 // Pagina de Login, după ecranul „rrm_login” din Figma.
-// Linkul „Creează cont” schimbă cardul din dreapta în formularul de cont nou.
-export default function LoginPage({onLogin}) {
-  const [mode, setMode] = useState('login');
+// Cardul din dreapta se schimbă după link: „Creează cont”,
+// „Ai uitat parola?” sau „Parolă nouă” (din linkul primit pe email).
+export default function LoginPage({onLogin, resetToken, onResetDone}) {
+  const [mode, setMode] = useState(resetToken ? 'reset' : 'login');
+  const [notice, setNotice] = useState('');
+
+  // Un link de resetare deschis cât pagina e deja afișată.
+  useEffect(() => {
+    if (resetToken) setMode('reset');
+  }, [resetToken]);
+
+  function leaveReset(nextMode, message = '') {
+    onResetDone?.();
+    setNotice(message);
+    setMode(nextMode);
+  }
   return (
     <div className="login-page">
       <header className="login-top">
@@ -72,10 +87,26 @@ export default function LoginPage({onLogin}) {
           </dl>
         </section>
 
-        {mode === 'login' ? (
-          <LoginForm onLogin={onLogin} onRegister={() => setMode('register')} />
-        ) : (
+        {mode === 'login' && (
+          <LoginForm
+            notice={notice}
+            onLogin={onLogin}
+            onRegister={() => setMode('register')}
+            onForgot={() => setMode('forgot')}
+          />
+        )}
+        {mode === 'register' && (
           <RegisterForm onLogin={onLogin} onBack={() => setMode('login')} />
+        )}
+        {mode === 'forgot' && (
+          <ForgotPasswordForm onBack={() => setMode('login')} />
+        )}
+        {mode === 'reset' && (
+          <ResetPasswordForm
+            token={resetToken}
+            onDone={(message) => leaveReset('login', message)}
+            onForgot={() => leaveReset('forgot')}
+          />
         )}
       </main>
 
