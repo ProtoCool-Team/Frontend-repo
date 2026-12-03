@@ -17,6 +17,12 @@ const realApi = {
     request(`/resources/${resourceId}/unavailability/${periodId}`, {
       method: 'DELETE',
     }),
+  // Previzualizare: rezervările care s-ar anula și cele deja începute.
+  affected: (resourceId, startDate, endDate) =>
+    request(
+      `/resources/${resourceId}/unavailability/affected` +
+        `?start_date=${startDate}&end_date=${endDate}`,
+    ),
 };
 
 // ---------- Date de test (mock) ----------
@@ -75,7 +81,11 @@ const mockApi = {
       end_date: data.end_date,
     };
     mockPeriods.push(period);
-    return wait({period: {...period}, affected_reservations: []});
+    return wait({
+      period: {...period},
+      cancelled_reservations: [],
+      ongoing_reservations: [],
+    });
   },
   remove: async (resourceId, periodId) => {
     const today = isoDay(new Date());
@@ -96,6 +106,8 @@ const mockApi = {
     mockPeriods[idx] = updated;
     return wait({...updated});
   },
+  // În modul test nu există rezervări de anulat.
+  affected: () => wait({to_cancel: [], ongoing: []}),
 };
 
 // Pentru catalogul mock: perioada curentă sau următoare a resursei,
