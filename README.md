@@ -29,22 +29,22 @@ Implementează ecranul **Catalog** din prototipul Figma, pagina
 Adresa API-ului: `http://localhost:8000/api/v1` (`VITE_API_URL`). Backend-ul
 permite CORS pentru http://localhost:5173.
 
-| Metodă | Adresă                              | Răspuns                                       |
-| ------ | ----------------------------------- | --------------------------------------------- |
-| GET    | /api/v1/resources                   | listă de resurse, cu locația fiecăreia        |
-| POST   | /api/v1/resources                   | resursa creată (201)                          |
-| PUT    | /api/v1/resources/{id}              | resursa actualizată                           |
-| DELETE | /api/v1/resources/{id}              | 204; 409 dacă are rezervări                   |
-| GET    | /api/v1/locations                   | locațiile, pentru lista „Locație”             |
-| GET    | /api/v1/me/reservations             | rezervările mele                              |
-| PATCH  | /api/v1/me/reservations/{id}/cancel | anulează rezervarea; 409 dacă nu se mai poate |
-| POST   | /api/v1/auth/login                  | `{token, user}` (KAN-19)                      |
-| POST   | /api/v1/auth/register               | cont nou + `{token, user}` (KAN-28)           |
-| GET    | /api/v1/auth/me                     | contul logat, cu rolul actual (KAN-20)        |
-| GET    | /api/v1/users                       | utilizatorii, pentru Administrare (KAN-20)    |
-| PATCH  | /api/v1/users/{id}/role             | schimbă rolul unui utilizator (KAN-20)        |
-| GET/POST | /api/v1/resources/{id}/unavailability | perioadele de indisponibilitate (KAN-8) |
-| DELETE | /api/v1/resources/{id}/unavailability/{periodId} | încheie / anulează o perioadă (KAN-8) |
+| Metodă   | Adresă                                           | Răspuns                                       |
+| -------- | ------------------------------------------------ | --------------------------------------------- |
+| GET      | /api/v1/resources                                | listă de resurse, cu locația fiecăreia        |
+| POST     | /api/v1/resources                                | resursa creată (201)                          |
+| PUT      | /api/v1/resources/{id}                           | resursa actualizată                           |
+| DELETE   | /api/v1/resources/{id}                           | 204; 409 dacă are rezervări                   |
+| GET      | /api/v1/locations                                | locațiile, pentru lista „Locație”             |
+| GET      | /api/v1/me/reservations                          | rezervările mele                              |
+| PATCH    | /api/v1/me/reservations/{id}/cancel              | anulează rezervarea; 409 dacă nu se mai poate |
+| POST     | /api/v1/auth/login                               | `{token, user}` (KAN-19)                      |
+| POST     | /api/v1/auth/register                            | cont nou + `{token, user}` (KAN-28)           |
+| GET      | /api/v1/auth/me                                  | contul logat, cu rolul actual (KAN-20)        |
+| GET      | /api/v1/users                                    | utilizatorii, pentru Administrare (KAN-20)    |
+| PATCH    | /api/v1/users/{id}/role                          | schimbă rolul unui utilizator (KAN-20)        |
+| GET/POST | /api/v1/resources/{id}/unavailability            | perioadele de indisponibilitate (KAN-8)       |
+| DELETE   | /api/v1/resources/{id}/unavailability/{periodId} | încheie / anulează o perioadă (KAN-8)         |
 
 ## Login și Creează cont (KAN-28)
 
@@ -98,6 +98,17 @@ permite CORS pentru http://localhost:5173.
   nici din câmpul de dată.
 - Antetul resursei listează perioadele următoare, iar backend-ul refuză oricum
   rezervările dintr-o perioadă blocată.
+
+## Cereri de aprobare
+
+- Administrare → „Cereri de aprobare” (`#approvals`, doar administratori):
+  rezervările „În așteptare”, cu Aprobă / Respinge (motivul e obligatoriu
+  la respingere).
+- Implicit apar cererile pentru resursele al căror responsabil ești;
+  „Toate resursele” le arată pe toate. Dedesubt: ultimele decizii luate.
+- Cercetătorul vede decizia și motivul în „Rezervările mele”.
+- Backend: `GET /approvals`, `GET /approvals/recent`,
+  `POST /approvals/{id}/approve`, `POST /approvals/{id}/reject`.
 
 ## Rezervările mele (KAN-32)
 

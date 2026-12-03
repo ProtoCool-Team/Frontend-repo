@@ -1,7 +1,9 @@
-// KAN-20: secțiunile paginii Administrare (resurse și utilizatori).
+// Secțiunile paginii Administrare: resurse, utilizatori (KAN-20) și
+// cererile de rezervare care așteaptă aprobare.
 const TABS = [
   ['admin', 'Resurse'],
   ['users', 'Utilizatori și roluri'],
+  ['approvals', 'Cereri de aprobare'],
 ];
 
 export default function AdminTabs({page, onNavigate}) {
