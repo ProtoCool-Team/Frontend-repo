@@ -899,27 +899,32 @@ h1 {
 }
 
 /* ---------- Meniul contului (avatar) ---------- */
-.account {
+.account,
+.notif {
   position: relative;
 }
 .account .avatar {
   border: 0;
   color: #fff;
 }
-.account-menu {
+/* Meniurile care se deschid din bara de sus (cont, notificări). */
+.account-menu,
+.notif-menu {
   position: absolute;
   right: 0;
   top: calc(100% + 8px);
-  min-width: 220px;
   background: var(--surface);
   color: var(--text);
   border-radius: 10px;
   box-shadow: 0 10px 30px rgb(15 23 42 / 0.2);
+  z-index: 30;
+}
+.account-menu {
+  min-width: 220px;
   padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  z-index: 30;
 }
 .account-menu small {
   color: var(--muted);
@@ -970,4 +975,140 @@ h1 {
 .unav-item strong,
 .unav-item small {
   display: block;
+}
+
+/* ---------- Notificări (clopoțelul și panoul din „Rezervările mele”) ---------- */
+.notif-btn {
+  position: relative;
+}
+.notif-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  border: 2px solid var(--navy);
+  box-sizing: content-box;
+}
+.notif-menu {
+  width: 360px;
+  max-width: calc(100vw - 24px);
+  max-height: 440px;
+  overflow-y: auto;
+  padding: 12px;
+}
+.notif-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.notif-head h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.notif-count {
+  background: var(--red);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 11px;
+  padding: 1px 7px;
+}
+.notif-empty {
+  margin: 8px 0;
+}
+.notif-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.notif-item {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: default;
+}
+.notif-item.unread {
+  background: #eff6ff;
+  color: var(--text);
+  cursor: pointer;
+}
+.notif-item.unread:hover {
+  background: #dbeafe;
+}
+.notif-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: var(--muted);
+}
+.notif-APPROVED {
+  background: #16a34a;
+}
+.notif-REJECTED,
+.notif-CANCELLED {
+  background: var(--red);
+}
+.notif-NEW_REQUEST {
+  background: var(--blue);
+}
+.notif-REMINDER {
+  background: #f59e0b;
+}
+.notif-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.notif-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+.notif-meta time {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.notif-text {
+  overflow-wrap: anywhere;
+}
+.notif-more {
+  margin-top: 8px;
+}
+
+/* Text doar pentru cititoarele de ecran. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
