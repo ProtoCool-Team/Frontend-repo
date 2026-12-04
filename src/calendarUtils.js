@@ -2,8 +2,8 @@
 // Săptămâna începe luni, ca în calendarele din România.
 
 export const WEEKDAYS = ['Lun', 'Mar', 'Mie', 'Joi', 'Vin', 'Sâm', 'Dum'];
-export const CAL_START = 8; // prima oră din vederea pe săptămână
-export const CAL_END = 20; // ultima oră
+export const CAL_START = 8; // prima oră afișată implicit pe săptămână
+export const CAL_END = 20; // ultima oră afișată implicit
 
 export function startOfDay(d) {
   const x = new Date(d);
@@ -66,14 +66,35 @@ export function shift(view, anchor, step) {
   return addDays(anchor, 7 * step);
 }
 
-// Poziția și înălțimea unei rezervări în vederea pe săptămână (în %).
-export function blockPosition(r) {
-  const hours = (d) => d.getHours() + d.getMinutes() / 60;
-  const total = CAL_END - CAL_START;
-  const from = Math.max(hours(r.start), CAL_START);
-  const to = Math.min(hours(r.end) || CAL_END, CAL_END);
+// Ora ca număr zecimal: 14:30 → 14.5. Sfârșitul la miezul nopții (sau
+// într-o zi următoare) contează ca 24, ca blocul să meargă până jos.
+function hourOf(d, day) {
+  if (!sameDay(d, day)) return d > day ? 24 : 0;
+  return d.getHours() + d.getMinutes() / 60;
+}
+
+// Orele afișate în vederea pe săptămână: implicit 08–20, extinse dacă
+// o rezervare începe mai devreme sau se termină mai târziu.
+export function hourRange(items, days) {
+  let from = CAL_START;
+  let to = CAL_END;
+  days.forEach((day) =>
+    reservationsOn(items, day).forEach((r) => {
+      from = Math.min(from, Math.floor(hourOf(r.start, day)));
+      to = Math.max(to, Math.ceil(hourOf(r.end, day)));
+    }),
+  );
+  return {from, to};
+}
+
+// Poziția și înălțimea unei rezervări în vederea pe săptămână (în %),
+// față de intervalul de ore afișat.
+export function blockPosition(r, day, range) {
+  const total = range.to - range.from;
+  const from = hourOf(r.start, day);
+  const to = Math.max(hourOf(r.end, day), from + 0.5); // minim o jumătate de oră
   return {
-    top: `${((from - CAL_START) / total) * 100}%`,
-    height: `${(Math.max(to - from, 0.5) / total) * 100}%`,
+    top: `${((from - range.from) / total) * 100}%`,
+    height: `${((to - from) / total) * 100}%`,
   };
 }

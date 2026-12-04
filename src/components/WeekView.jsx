@@ -1,23 +1,23 @@
 import {
-  CAL_END,
-  CAL_START,
   blockPosition,
+  hourRange,
   reservationsOn,
   sameDay,
   weekDays,
 } from '../calendarUtils.js';
 import {formatInterval} from '../reservationStatus.js';
 
-const HOURS = Array.from(
-  {length: CAL_END - CAL_START},
-  (_, i) => CAL_START + i,
-);
-
-// Vederea pe săptămână: o coloană pe zi, orele 08–20 pe verticală,
-// fiecare rezervare un bloc așezat după ora de început și de sfârșit.
+// Vederea pe săptămână: o coloană pe zi, orele pe verticală (08–20 sau
+// mai multe, dacă e nevoie), fiecare rezervare un bloc așezat după ora
+// de început și de sfârșit.
 export default function WeekView({anchor, items, onSelect, onOpen}) {
   const today = new Date();
   const days = weekDays(anchor);
+  const range = hourRange(items, days);
+  const hours = Array.from(
+    {length: range.to - range.from},
+    (_, i) => range.from + i,
+  );
   return (
     <div className="cal-week">
       <div className="cal-week-head">
@@ -33,9 +33,9 @@ export default function WeekView({anchor, items, onSelect, onOpen}) {
           </button>
         ))}
       </div>
-      <div className="cal-week-body">
+      <div className="cal-week-body" style={{'--hours': hours.length}}>
         <div className="cal-hours">
-          {HOURS.map((h) => (
+          {hours.map((h) => (
             <span key={h}>{String(h).padStart(2, '0')}:00</span>
           ))}
         </div>
@@ -50,7 +50,7 @@ export default function WeekView({anchor, items, onSelect, onOpen}) {
               <button
                 key={r.id}
                 className={`cal-block rs-${r.shownStatus}`}
-                style={blockPosition(r)}
+                style={blockPosition(r, d, range)}
                 onClick={() => onOpen(r)}
               >
                 <strong>{r.resourceName}</strong>
