@@ -5,6 +5,7 @@ import Header from './components/Header.jsx';
 import ResourceFormModal from './components/ResourceFormModal.jsx';
 import ConfirmDelete from './components/ConfirmDelete.jsx';
 import UnavailabilityModal from './components/UnavailabilityModal.jsx';
+import CalendarPage from './pages/CalendarPage.jsx';
 import CatalogPage from './pages/CatalogPage.jsx';
 import ManageResourcesPage from './pages/ManageResourcesPage.jsx';
 import ApprovalsPage from './pages/ApprovalsPage.jsx';
@@ -249,7 +250,16 @@ export default function App({user, onRoleDenied}) {
           onRoleDenied={onRoleDenied}
         />
       )}
-      {['calendar', 'teams'].includes(page) && (
+      {page === 'calendar' && (
+        <CalendarPage
+          onNavigate={(p) => {
+            if (p === 'reserve') setReserveId(null); // fără resursă aleasă
+            navigate(p);
+          }}
+          notify={notify}
+        />
+      )}
+      {page === 'teams' && (
         <PlaceholderPage page={page} onNavigate={navigate} />
       )}
 

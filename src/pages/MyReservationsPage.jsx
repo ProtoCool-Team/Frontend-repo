@@ -118,7 +118,6 @@ export default function MyReservationsPage({onNavigate, onRebook, notify}) {
             <button className="active" aria-pressed="true">
               Listă
             </button>
-            {/* TODO (coleg, KAN-34): vederea Calendar a rezervărilor mele. */}
             <button onClick={() => onNavigate('calendar')}>Calendar</button>
           </div>
         </div>

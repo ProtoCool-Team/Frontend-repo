@@ -1,0 +1,249 @@
+/* Pagina „Calendar” (KAN-34) */
+.cal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 16px;
+  align-items: start;
+}
+.cal-main {
+  padding: 16px;
+}
+.cal-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.cal-toolbar h2 {
+  margin: 0 0 0 6px;
+  font-size: 18px;
+}
+.cal-toolbar h2::first-letter {
+  text-transform: uppercase;
+}
+.cal-switch {
+  margin-left: auto;
+}
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.cal-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cal-dot {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------- Luna ---------- */
+.cal-month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.cal-weekday {
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #f8fafc;
+}
+.cal-day {
+  min-height: 96px;
+  padding: 4px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.cal-day.weekend {
+  background: #f8fafc;
+}
+.cal-day.other-month {
+  color: #94a3b8;
+}
+.cal-day.selected {
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.cal-day-num {
+  align-self: flex-start;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-weight: 600;
+  color: inherit;
+}
+.cal-day-num:hover {
+  background: var(--bg);
+}
+.cal-day.today .cal-day-num {
+  background: var(--blue);
+  color: #fff;
+}
+.cal-chip {
+  border: 0;
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-size: 11px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cal-more {
+  background: none;
+  border: 0;
+  padding: 0 5px;
+  font-size: 11px;
+  color: var(--blue);
+  text-align: left;
+}
+
+/* ---------- Săptămâna ---------- */
+.cal-week {
+  overflow-x: auto;
+}
+.cal-week-head,
+.cal-week-body {
+  display: grid;
+  grid-template-columns: 52px repeat(7, minmax(84px, 1fr));
+  min-width: 640px;
+}
+.cal-wd {
+  background: none;
+  border: 0;
+  padding: 4px 0 8px;
+  border-bottom: 1px solid var(--line);
+}
+.cal-wd small {
+  display: block;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+.cal-wd strong {
+  font-size: 18px;
+  padding: 0 6px;
+  border-radius: 6px;
+}
+.cal-wd.today strong {
+  background: var(--blue);
+  color: #fff;
+}
+.cal-week-body {
+  height: 528px; /* 12 ore × 44px */
+}
+.cal-hours {
+  display: grid;
+  grid-template-rows: repeat(12, 1fr);
+  font-size: 11px;
+  color: var(--muted);
+}
+.cal-col {
+  position: relative;
+  border-left: 1px solid var(--line);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px);
+  background-size: 100% calc(100% / 12);
+}
+.cal-col.weekend {
+  background-color: #f8fafc;
+}
+.cal-block {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  border: 0;
+  border-radius: 6px;
+  padding: 3px 6px;
+  text-align: left;
+  overflow: hidden;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.cal-block strong,
+.cal-block small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Panoul zilei ---------- */
+.cal-panel {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cal-panel h2 {
+  margin: 0;
+  font-size: 16px;
+}
+.cal-panel .muted {
+  margin: 0;
+}
+.cal-panel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.cal-panel-list button {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.cal-panel-list button:hover {
+  border-color: #94a3b8;
+}
+.cal-panel-list .cal-dot {
+  margin-top: 4px;
+}
+.cal-panel-list small {
+  display: block;
+}
+
+@media (max-width: 1000px) {
+  .cal-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .cal-day {
+    min-height: 64px;
+  }
+  .cal-chip {
+    font-size: 0;
+    height: 6px;
+    padding: 0;
+  }
+  .cal-chip b {
+    display: none;
+  }
+}
