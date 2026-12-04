@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import {api, isMock} from './api/resources.js';
 import {isAdmin} from './auth.js';
 import Header from './components/Header.jsx';
@@ -7,6 +7,7 @@ import ConfirmDelete from './components/ConfirmDelete.jsx';
 import UnavailabilityModal from './components/UnavailabilityModal.jsx';
 import CatalogPage from './pages/CatalogPage.jsx';
 import ManageResourcesPage from './pages/ManageResourcesPage.jsx';
+import ApprovalsPage from './pages/ApprovalsPage.jsx';
 import ManageUsersPage from './pages/ManageUsersPage.jsx';
 import MyReservationsPage from './pages/MyReservationsPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
@@ -19,10 +20,11 @@ const PAGES = [
   'teams',
   'admin',
   'users',
+  'approvals',
   'reserve',
 ];
 // KAN-20: paginile din Administrare, doar pentru administratori.
-const ADMIN_PAGES = ['admin', 'users'];
+const ADMIN_PAGES = ['admin', 'users', 'approvals'];
 const pageFromHash = () => {
   const h = window.location.hash.slice(1);
   return PAGES.includes(h) ? h : 'catalog';
@@ -93,9 +95,12 @@ export default function App({user, onRoleDenied}) {
     window.scrollTo(0, 0);
   }
 
+  // Un mesaj nou repornește cronometrul, ca să nu fie șters de cel vechi.
+  const toastTimer = useRef(null);
   function notify(text, kind = 'ok') {
     setToast({text, kind});
-    setTimeout(() => setToast(null), 3200);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(null), 3200);
   }
 
   // 403 = rolul s-a schimbat între timp: recitim contul, ca meniul să fie
@@ -142,7 +147,11 @@ export default function App({user, onRoleDenied}) {
     <>
       <Header
         page={
-          page === 'reserve' ? 'catalog' : page === 'users' ? 'admin' : page
+          page === 'reserve'
+            ? 'catalog'
+            : ADMIN_PAGES.includes(page)
+              ? 'admin'
+              : page
         }
         user={user}
         onNavigate={navigate}
@@ -201,6 +210,13 @@ export default function App({user, onRoleDenied}) {
       {page === 'users' && (
         <ManageUsersPage
           currentUserId={user?.id}
+          onNavigate={navigate}
+          notify={notify}
+          onRoleDenied={onRoleDenied}
+        />
+      )}
+      {page === 'approvals' && (
+        <ApprovalsPage
           onNavigate={navigate}
           notify={notify}
           onRoleDenied={onRoleDenied}
