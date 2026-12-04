@@ -54,7 +54,16 @@ permite CORS pentru http://localhost:5173.
 - „Creează cont” face un cont nou de cercetător și te loghează direct.
 - Dacă sesiunea expiră (401), aplicația te întoarce la pagina de Login.
 - Cu `VITE_USE_MOCK=true`, login-ul rămâne simulat (orice email și parolă).
-- Butoanele „SSO” și „Ai uitat parola?” arată încă „în curând”.
+- Butonul „SSO” arată încă „în curând”.
+
+## Ai uitat parola?
+
+- „Ai uitat parola?” (pe pagina de Login) cere backend-ului să trimită pe
+  email un link (`POST /auth/forgot-password`).
+- Linkul deschide `#reset-password?token=...`, unde utilizatorul alege
+  parola nouă (`POST /auth/reset-password`), apoi se autentifică.
+- Local, fără server de email, linkul apare în terminalul backend-ului.
+- Cu `VITE_USE_MOCK=true`, răspunsurile sunt simulate.
 
 ## Roluri (KAN-20)
 

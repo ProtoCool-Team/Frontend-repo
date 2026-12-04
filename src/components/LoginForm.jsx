@@ -5,7 +5,7 @@ import {Icon} from './Icons.jsx';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Cardul „Autentificare” din dreapta paginii de Login.
-export default function LoginForm({onLogin, onRegister}) {
+export default function LoginForm({onLogin, onRegister, onForgot, notice}) {
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [remember, setRemember] = useState(false);
@@ -50,6 +50,12 @@ export default function LoginForm({onLogin, onRegister}) {
           <p>Accesează sistemul cu contul tău universitar</p>
         </div>
       </div>
+
+      {notice && (
+        <p className="login-success" role="status">
+          {notice}
+        </p>
+      )}
 
       <button
         type="button"
@@ -116,11 +122,7 @@ export default function LoginForm({onLogin, onRegister}) {
             />
             <span>Ține-mă minte</span>
           </label>
-          <button
-            type="button"
-            className="link"
-            onClick={() => soon('Resetarea parolei')}
-          >
+          <button type="button" className="link" onClick={onForgot}>
             Ai uitat parola?
           </button>
         </div>
