@@ -45,6 +45,10 @@ permite CORS pentru http://localhost:5173.
 | PATCH    | /api/v1/users/{id}/role                          | schimbă rolul unui utilizator (KAN-20)        |
 | GET/POST | /api/v1/resources/{id}/unavailability            | perioadele de indisponibilitate (KAN-8)       |
 | DELETE   | /api/v1/resources/{id}/unavailability/{periodId} | încheie / anulează o perioadă (KAN-8)         |
+| GET      | /api/v1/me/notifications?limit=20                | ultimele notificări ale contului              |
+| GET      | /api/v1/me/notifications/unread-count            | `{count}` pentru clopoțel                     |
+| POST     | /api/v1/me/notifications/{id}/read               | marchează o notificare ca citită              |
+| POST     | /api/v1/me/notifications/read-all                | le marchează pe toate ca citite               |
 
 ## Login și Creează cont (KAN-28)
 
@@ -158,6 +162,18 @@ sau `{"errors": ["...", "..."]}` și sunt afișate în pagină.
 
 Starea „Ocupat” și bara de disponibilitate vor veni din rezervări, într-o
 etapă următoare; până atunci, resursele de la backend apar ca „Liber”.
+
+## Notificări
+
+- Clopoțelul din bara de sus (`NotificationBell`) arată numărul de
+  notificări necitite și, la click, ultimele 10. Un click pe o notificare
+  necitită o marchează ca citită; există și „Marchează toate ca citite”.
+- Panoul „Notificări” din dreapta paginii „Rezervările mele” arată ultimele
+  4, cu „Vezi toate” (cel mult 20).
+- Amândouă folosesc aceeași stare (`src/useNotifications.js`), deci ce citești
+  într-un loc apare citit și în celălalt. Datele se reîncarcă la fiecare
+  minut și când revii în fereastră.
+- Cu `VITE_USE_MOCK=true` se folosesc câteva notificări de test.
 
 ## Stilul codului
 

@@ -134,7 +134,7 @@ const withLocation = (r) => {
 
 let data = mockResources.map((r) => ({...r, location_id: locationIdOf(r)}));
 let nextId = data.length + 1;
-const wait = (v) => new Promise((resolve) => setTimeout(() => resolve(v), 250));
+export const wait = (v) => new Promise((resolve) => setTimeout(() => resolve(v), 250));
 
 const mockApi = {
   // Perioadele de indisponibilitate se țin în api/unavailability.js.
