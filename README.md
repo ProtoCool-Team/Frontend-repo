@@ -44,6 +44,7 @@ permite CORS pentru http://localhost:5173.
 | GET      | /api/v1/users                                    | utilizatorii, pentru Administrare (KAN-20)    |
 | PATCH    | /api/v1/users/{id}/role                          | schimbă rolul unui utilizator (KAN-20)        |
 | GET/POST | /api/v1/resources/{id}/unavailability            | perioadele de indisponibilitate (KAN-8)       |
+| GET      | /api/v1/resources/{id}/unavailability/affected   | rezervările care s-ar anula (previzualizare)  |
 | DELETE   | /api/v1/resources/{id}/unavailability/{periodId} | încheie / anulează o perioadă (KAN-8)         |
 | GET      | /api/v1/me/notifications?limit=20                | ultimele notificări ale contului              |
 | GET      | /api/v1/me/notifications/unread-count            | `{count}` pentru clopoțel                     |
@@ -96,8 +97,11 @@ permite CORS pentru http://localhost:5173.
   `src/components/UnavailabilityModal.jsx`: perioadele resursei („Încheie
   acum” / „Anulează”) și formularul pentru o perioadă nouă (În revizie /
   Defect, de la – până la, detalii).
-- Dacă perioada nouă prinde rezervări existente, apare un avertisment cu
-  numărul lor (utilizatorii nu sunt încă anunțați automat).
+- Înainte de salvare, fereastra arată ce rezervări din interval se vor anula
+  (`GET .../unavailability/affected`), iar butonul devine „Marchează
+  indisponibil și anulează N”. La salvare, rezervările viitoare se anulează
+  și cercetătorii primesc o notificare; rezervările deja începute nu se
+  anulează și sunt afișate separat, ca administratorul să-i anunțe direct.
 - Catalogul arată resursa „Indisponibil” cât timp perioada e în curs; în
   calendarul de rezervare se blochează toate perioadele (vezi KAN-9).
 - „Stare: Scos din uz” din formularul resursei rămâne pentru retrageri pe
