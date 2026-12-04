@@ -11,8 +11,8 @@ import ManageResourcesPage from './pages/ManageResourcesPage.jsx';
 import ApprovalsPage from './pages/ApprovalsPage.jsx';
 import ManageUsersPage from './pages/ManageUsersPage.jsx';
 import MyReservationsPage from './pages/MyReservationsPage.jsx';
-import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import ReservePage from './pages/ReservePage.jsx';
+import TeamsPage from './pages/TeamsPage.jsx';
 
 const PAGES = [
   'catalog',
@@ -259,9 +259,7 @@ export default function App({user, onRoleDenied}) {
           notify={notify}
         />
       )}
-      {page === 'teams' && (
-        <PlaceholderPage page={page} onNavigate={navigate} />
-      )}
+      {page === 'teams' && <TeamsPage notify={notify} />}
 
       <footer className="site-foot">
         © 2026 Universitatea · Suport: helpdesk@universitate.ro
