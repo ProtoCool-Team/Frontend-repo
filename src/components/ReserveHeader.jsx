@@ -3,6 +3,7 @@ import {periodRangeText, resourceState} from '../availability.js';
 import {isoDay} from '../reserveRules.js';
 import {Icon} from './Icons.jsx';
 import StatusPill from './StatusPill.jsx';
+import {countLabel} from '../utils.js';
 
 const MAX_PERIODS = 3;
 
@@ -64,15 +65,21 @@ export default function ReserveHeader({resource, rules, periods}) {
       <ul className="reserve-rules">
         <li>
           <Icon name="clock" size={14} />
-          Maximum <strong>{rules.maxHours} ore consecutive</strong> / zi
+          Maximum{' '}
+          <strong>
+            {countLabel(rules.maxHours, 'oră consecutivă', 'ore consecutive')}
+          </strong>{' '}
+          / zi
         </li>
         <li>
           <Icon name="calendar" size={14} />
-          Rezervare cu cel mult <strong>{rules.maxDays} zile</strong> în avans
+          Rezervare cu cel mult{' '}
+          <strong>{countLabel(rules.maxDays, 'zi', 'zile')}</strong> în avans
         </li>
         <li>
           <Icon name="close" size={14} />
-          Anulare cu cel puțin <strong>{rules.cancelHours} oră</strong> înainte
+          Anulare cu cel puțin{' '}
+          <strong>{countLabel(rules.cancelHours, 'oră', 'ore')}</strong> înainte
         </li>
       </ul>
     </section>
