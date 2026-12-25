@@ -32,5 +32,11 @@ export default [
       'valid-jsdoc': 'off',
     },
   },
+  {
+  files: ['cypress/**/*.js'],
+  languageOptions: {
+    globals: {...globals.mocha, cy: 'readonly', Cypress: 'readonly'},
+  },
+},
   prettier,
 ];
