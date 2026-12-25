@@ -1061,6 +1061,10 @@ h1 {
   color: var(--text);
   cursor: pointer;
 }
+button.notif-item {
+  cursor: pointer;
+}
+
 .notif-item.unread:hover {
   background: #dbeafe;
 }
