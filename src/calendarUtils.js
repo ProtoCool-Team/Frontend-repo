@@ -66,6 +66,22 @@ export function shift(view, anchor, step) {
   return addDays(anchor, 7 * step);
 }
 
+// Ziua aleasă după schimbarea perioadei: azi, dacă e în perioada nouă,
+// altfel prima zi a ei (1 ale lunii sau lunea săptămânii).
+export function dayInPeriod(view, anchor) {
+  const today = startOfDay(new Date());
+  if (view === 'month') {
+    const sameMonth =
+      today.getFullYear() === anchor.getFullYear() &&
+      today.getMonth() === anchor.getMonth();
+    return sameMonth
+      ? today
+      : new Date(anchor.getFullYear(), anchor.getMonth(), 1);
+  }
+  const days = weekDays(anchor);
+  return days.some((d) => sameDay(d, today)) ? today : days[0];
+}
+
 // Ora ca număr zecimal: 14:30 → 14.5. Sfârșitul la miezul nopții (sau
 // într-o zi următoare) contează ca 24, ca blocul să meargă până jos.
 function hourOf(d, day) {

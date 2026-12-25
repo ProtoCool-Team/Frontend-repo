@@ -5,7 +5,7 @@ import {Icon} from '../components/Icons.jsx';
 import MonthView from '../components/MonthView.jsx';
 import ReservationDetails from '../components/ReservationDetails.jsx';
 import WeekView from '../components/WeekView.jsx';
-import {periodTitle, shift, startOfDay} from '../calendarUtils.js';
+import {dayInPeriod, periodTitle, shift, startOfDay} from '../calendarUtils.js';
 import {withShownStatus} from '../reservationFilters.js';
 import {RESERVATION_STATUS} from '../reservationStatus.js';
 import '../reservation-card.css';
@@ -46,6 +46,13 @@ export default function CalendarPage({onNavigate, notify}) {
     [raw],
   );
 
+  // Săgețile mută și ziua din panoul din dreapta în perioada afișată.
+  function move(step) {
+    const next = shift(view, anchor, step);
+    setAnchor(next);
+    setSelected(dayInPeriod(view, next));
+  }
+
   function goToday() {
     const today = startOfDay(new Date());
     setAnchor(today);
@@ -81,14 +88,14 @@ export default function CalendarPage({onNavigate, notify}) {
             <button
               className="btn btn-outline btn-sm"
               aria-label="Perioada anterioară"
-              onClick={() => setAnchor(shift(view, anchor, -1))}
+              onClick={() => move(-1)}
             >
               <Icon name="left" size={16} />
             </button>
             <button
               className="btn btn-outline btn-sm"
               aria-label="Perioada următoare"
-              onClick={() => setAnchor(shift(view, anchor, 1))}
+              onClick={() => move(1)}
             >
               <Icon name="right" size={16} />
             </button>
