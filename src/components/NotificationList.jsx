@@ -22,14 +22,15 @@ function timeAgo(date) {
 }
 
 // Lista de notificări, folosită de clopoțel și de panoul din „Rezervările
-// mele”, cu stările de încărcare și eroare. Un click pe o notificare
-// necitită o marchează ca citită.
+// mele”, cu stările de încărcare și eroare. Un click pe o notificare o
+// marchează ca citită și, dacă există onOpen, deschide pagina potrivită.
 export default function NotificationList({
   items,
   loaded,
   error,
   onRetry,
   onRead,
+  onOpen,
 }) {
   if (error && !items.length) {
     return (
@@ -62,21 +63,27 @@ export default function NotificationList({
             </span>
           </>
         );
-        // Doar o notificare necitită e un buton (click = marchează citită).
+        // Fără onOpen, o notificare deja citită nu mai are ce face la click.
+        if (n.read && !onOpen) {
+          return (
+            <li key={n.id}>
+              <div className="notif-item">{body}</div>
+            </li>
+          );
+        }
         return (
           <li key={n.id}>
-            {n.read ? (
-              <div className="notif-item">{body}</div>
-            ) : (
-              <button
-                type="button"
-                className="notif-item unread"
-                onClick={() => onRead(n.id)}
-              >
-                <span className="sr-only">Necitită. </span>
-                {body}
-              </button>
-            )}
+            <button
+              type="button"
+              className={`notif-item${n.read ? '' : ' unread'}`}
+              onClick={() => {
+                if (!n.read) onRead(n.id);
+                onOpen?.(n);
+              }}
+            >
+              {!n.read && <span className="sr-only">Necitită. </span>}
+              {body}
+            </button>
           </li>
         );
       })}

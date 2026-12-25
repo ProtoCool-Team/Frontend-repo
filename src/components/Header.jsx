@@ -68,7 +68,7 @@ export default function Header({page, user, onNavigate, search, onSearch}) {
               }}
             />
           </label>
-          <NotificationBell />
+          <NotificationBell user={user} onNavigate={onNavigate} />
           <div className="account" ref={menuRef}>
             <button
               className="avatar"

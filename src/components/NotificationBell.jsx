@@ -1,4 +1,5 @@
 import {useEffect, useRef, useState} from 'react';
+import {isAdmin} from '../auth.js';
 import {useNotifications} from '../useNotifications.js';
 import {Icon} from './Icons.jsx';
 import NotificationList from './NotificationList.jsx';
@@ -6,8 +7,8 @@ import NotificationList from './NotificationList.jsx';
 const SHOWN = 10;
 
 // Clopoțelul din bara de sus: numărul de notificări necitite și, la click,
-// ultimele notificări.
-export default function NotificationBell() {
+// ultimele notificări. Click pe o notificare duce la pagina ei.
+export default function NotificationBell({user, onNavigate}) {
   const {
     items,
     unread,
@@ -43,6 +44,14 @@ export default function NotificationBell() {
     setOpen(!open);
   }
 
+  // O cerere nouă îl duce pe administrator la „Cereri de aprobare”;
+  // restul (aprobată, respinsă, anulată) la „Rezervările mele”.
+  function openNotification(n) {
+    setOpen(false);
+    const toApprovals = n.type === 'NEW_REQUEST' && isAdmin(user);
+    onNavigate(toApprovals ? 'approvals' : 'reservations');
+  }
+
   const label = unread ? `Notificări (${unread} necitite)` : 'Notificări';
 
   return (
@@ -76,6 +85,7 @@ export default function NotificationBell() {
             error={error}
             onRetry={refresh}
             onRead={markRead}
+            onOpen={openNotification}
           />
         </div>
       )}
